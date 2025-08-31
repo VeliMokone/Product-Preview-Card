@@ -1,0 +1,192 @@
+:root {
+    /*Primary*/
+    --clr-green500:  hsl(158, 36%, 37%);
+    --clr-green700: hsl(158, 42%, 18%);
+
+    /*Neutral*/
+    --clr-black:  hsl(212, 21%, 14%);
+    --clr-grey:  hsl(228, 12%, 48%);
+    --clr-cream:  hsl(30, 38%, 92%);
+    --clr-white:  hsl(0, 0%, 100%);
+
+    /*Fonts*/
+    --font-size: 16px;
+    --fw-500: 500;
+    --fw-700: 700;
+}
+
+/* fraunces-italic - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  src: url('/fonts/fraunces-v37-latin-italic.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* fraunces-700 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/fonts/fraunces-v37-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* montserrat-300 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 300;
+  src: url('/fonts/montserrat-v30-latin-300.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* montserrat-500 - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/fonts/montserrat-v30-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+
+
+*, 
+*::before,
+ *::after {
+    box-sizing: border-boxcs;
+   
+}
+
+* {
+    margin: 0;
+  
+}
+
+html,
+body {
+    height: 100%;
+
+    
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/*
+    Avoid text overflow
+*/
+p, 
+h1, 
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+/*
+    General Styles
+*/
+
+body {
+    background-color: var(--clr-cream);
+    font-size: var(--font-size);
+    margin: 1rem;
+
+    @media (min-width: 600px) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+
+h1 {
+    color: var(--clr-black);
+    line-height: 1;
+    font-weight: var(--fw-700);
+}
+
+p {
+    color: var(--clr-grey);
+    line-height: 1.5;
+}
+
+
+.product_card {
+    display: grid;
+    border-radius: 10px;
+    background-color: var(--clr-white);
+
+}
+
+@media (min-width: 600px) {
+    .product_card {
+        grid-template-columns: 1fr 1fr;
+        max-width: 560px;
+        height: auto;
+       
+    }
+
+}
+
+.product_content {
+    padding: 1.5rem;
+    display: grid;
+    gap: 0.5rem;
+   
+}
+
+.product_title {
+    color: var(--clr-grey);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.product_prices {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.new_price {
+    font-size: 1.5rem;
+    font-weight: var(--clr-green700);
+    color: var(--clr-green500);
+}
+
+.btn {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 10px;
+   padding: 8px 0;
+   background-color: var(--clr-green500);
+   border: none;
+   border-radius: 5px;
+   color: var(--clr-white);
+   transition: 0.3s ease-in-out;
+}
+
+
+.btn:hover {
+    background-color: var(--clr-green700);
+}
+
+.btn[data-icon="shopping-cart"]::before {
+    content: '';
+    background-image: url(/images/icon-cart.svg);
+    width: 15px;
+    height: 16px;
+
+}
